@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faridh Hilalby | Multimedia & Web Developer Portfolio</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome & Devicon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <style>
+    :root {
+      --bg-deep: #040711;
+      --bg-surface: rgba(13, 20, 38, 0.65);
+      --border-glass: rgba(59, 130, 246, 0.22);
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.45);
+      --accent-cyan: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+      --font-poster: 'Bebas Neue', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.intro-locked {
+      overflow: hidden;
+    }
+
+    /* CANVAS BACKGROUND */
+    #space-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* SIMPLE ROUND RING PRELOADER */
+    .preloader-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, #081229 0%, #030712 72%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .preloader-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-circle {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+    }
+
+    .preloader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(59, 130, 246, 0.22);
+      border-top-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+      animation: spinRing 0.9s linear infinite;
+    }
+
+    .preloader-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    /* FLOATING NAVBAR */
+    .floating-nav-wrapper {
+      position: fixed;
+      top: 20px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .floating-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      background: rgba(10, 16, 32, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      padding: 10px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.12);
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-main);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    /* CONTAINER & GLASS CARD */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 100px 24px 60px;
+    }
+
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      box-shadow: 0 12px 35px rgba(2, 6, 23, 0.6), 0 0 25px rgba(59, 130, 246, 0.1);
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+      padding-top: 90px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: var(--accent-cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-container {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--accent-cyan);
+      margin-bottom: 18px;
+      min-height: 28px;
+    }
+
+    .cursor {
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(59, 130, 246, 0.65);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--primary);
+    }
+
+    /* 3D INTERACTIVE LANYARD & EDITORIAL ID CARD */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1200px;
+      position: relative;
+    }
+
+    .lanyard-assembly {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: swingIdle 5.5s ease-in-out infinite;
+    }
+
+    @keyframes swingIdle {
+      0%, 100% { transform: rotateZ(-1.8deg) rotateY(-4deg); }
+      50% { transform: rotateZ(1.8deg) rotateY(4deg); }
+    }
+
+    .lanyard-ribbon {
+      width: 32px;
+      height: 125px;
+      background: linear-gradient(90deg, #0d1017 0%, #1c212e 50%, #0d1017 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+      position: relative;
+      z-index: 3;
+    }
+
+    .lanyard-ribbon span {
+      writing-mode: vertical-rl;
+      font-family: var(--font-poster);
+      font-size: 0.72rem;
+      letter-spacing: 1.8px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .lanyard-clasp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -2px;
+      margin-bottom: -14px;
+      z-index: 5;
+    }
+
+    .clasp-buckle {
+      width: 36px;
+      height: 14px;
+      background: linear-gradient(180deg, #94a3b8, #475569);
+      border-radius: 3px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .clasp-hook {
+      width: 18px;
+      height: 26px;
+      border: 3px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: -2px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.6);
+    }
+
+    .id-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .id-card-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .id-card-holder {
+      width: 310px;
+      height: 455px;
+      background: rgba(18, 24, 38, 0.85);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 18px;
+      padding: 10px;
+      position: relative;
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.85), 0 0 35px rgba(56, 189, 248, 0.22);
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+    }
+
+    .id-card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.2), transparent 65%);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .id-poster {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: #ece8dd;
+      background-image:
+        linear-gradient(to right, rgba(25, 36, 58, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(25, 36, 58, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: #162136;
+    }
+
+    .card-punch-hole {
+      width: 54px;
+      height: 11px;
+      background: #070b14;
+      border-radius: 99px;
+      margin: 10px auto 8px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .poster-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+      margin-bottom: 4px;
+    }
+
+    .poster-role-pill {
+      background: #18233a;
+      color: #ece8dd;
+      font-family: var(--font-poster);
+      font-size: 0.95rem;
+      letter-spacing: 1.2px;
+      padding: 2px 12px;
+      border-radius: 2px;
+    }
+
+    .poster-top-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #18233a;
+      letter-spacing: 1px;
+    }
+
+    .poster-headline-box {
+      margin: 2px 14px 0;
+      border: 1.5px solid #18233a;
+      padding: 4px 6px 2px;
+      position: relative;
+      text-align: center;
+      background: rgba(236, 232, 221, 0.6);
+    }
+
+    .corner-sq {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #18233a;
+    }
+    .corner-sq.tl { top: -3px; left: -3px; }
+    .corner-sq.tr { top: -3px; right: -3px; }
+    .corner-sq.bl { bottom: -3px; left: -3px; }
+    .corner-sq.br { bottom: -3px; right: -3px; }
+
+    .poster-headline {
+      font-family: var(--font-poster);
+      font-size: 3.65rem;
+      line-height: 0.92;
+      letter-spacing: 2.5px;
+      color: #18233a;
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-code-badge {
+      position: absolute;
+      left: 34%;
+      top: 48%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      background: #ece8dd;
+      border: 1.5px solid #18233a;
+      padding: 1px 5px;
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: #18233a;
+      z-index: 3;
+    }
+
+    .poster-middle {
+      flex: 1;
+      position: relative;
+      padding: 10px 14px 0;
+      display: flex;
+    }
+
+    .poster-photo-frame {
+      width: 178px;
+      height: 215px;
+      background: linear-gradient(160deg, #1e3a5f 0%, #0f233c 50%, #16324f 100%);
+      border: 1.5px solid #18233a;
+      margin-top: 6px;
+      position: relative;
+      overflow: hidden;
+      z-index: 5;
+      box-shadow: 4px 4px 0 rgba(24, 35, 58, 0.22);
+    }
+
+    .poster-person-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: contrast(1.04);
+    }
+
+    .poster-name-strip {
+      position: absolute;
+      bottom: 24px;
+      left: 18px;
+      background: #f4f1ea;
+      border: 1.5px solid #18233a;
+      padding: 4px 18px;
+      font-family: var(--font-poster);
+      font-size: 1.15rem;
+      letter-spacing: 1.4px;
+      color: #18233a;
+      transform: rotate(1.2deg);
+      z-index: 8;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    .poster-vertical-box {
+      margin-left: auto;
+      margin-top: 6px;
+      width: 58px;
+      height: 215px;
+      border: 1.5px solid #18233a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: rgba(236, 232, 221, 0.7);
+      z-index: 4;
+    }
+
+    .poster-vertical-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-poster);
+      font-size: 1.45rem;
+      letter-spacing: 1.2px;
+      color: #18233a;
+      white-space: nowrap;
+    }
+
+    .poster-footer {
+      height: 54px;
+      background: #141e33;
+      color: #ece8dd;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 9;
+    }
+
+    .poster-footer-title {
+      font-family: var(--font-poster);
+      font-size: 1.9rem;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .metal-ring-left,
+    .metal-ring-right {
+      position: absolute;
+      bottom: -8px;
+      width: 44px;
+      height: 62px;
+      border: 5px solid #cbd5e1;
+      border-radius: 50%;
+      z-index: 12;
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .metal-ring-left {
+      left: -10px;
+      transform: rotate(28deg);
+      border-right-color: transparent;
+    }
+
+    .metal-ring-right {
+      right: -10px;
+      transform: rotate(-28deg);
+      border-left-color: transparent;
+    }
+
+    .drag-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 10px auto 0;
+    }
+
+    /* ABOUT SECTION */
+    .about-timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .timeline-block h4 {
+      color: var(--accent-cyan);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline-item {
+      border-left: 2px solid rgba(59, 130, 246, 0.4);
+      padding-left: 14px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .timeline-item h5 {
+      font-size: 1rem;
+      margin-top: 5px;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* SEQUENTIAL PORTFOLIO SUB-SECTIONS */
+    .portfolio-block {
+      margin-bottom: 72px;
+    }
+
+    .portfolio-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .sub-section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    .sub-section-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sub-section-header h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sub-section-role {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      margin-top: 3px;
+    }
+
+    /* WEB PROJECTS GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-thumb {
+      height: 165px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .project-icon-bg {
+      font-size: 3.4rem;
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .project-category {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(4, 7, 17, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-body h4 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .project-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .btn-visit {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border: none;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
+      transition: all 0.25s;
+    }
+
+    .btn-visit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(59, 130, 246, 0.6);
+    }
+
+    /* VIDEO SHOWCASE */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .video-card {
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 460px;
+      background: #060b18;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.35s ease;
+    }
+
+    .video-card:hover .video-frame video {
+      transform: scale(1.04);
+    }
+
+    .video-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 7, 17, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+
+    .video-card:hover .video-play-overlay {
+      background: rgba(4, 7, 17, 0.12);
+    }
+
+    .video-play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.92);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      padding-left: 3px;
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.75);
+      transition: transform 0.25s ease;
+    }
+
+    .video-card:hover .video-play-circle {
+      transform: scale(1.12);
+    }
+
+    .video-meta h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .video-meta p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* PHOTO GALLERIES */
+    .intern-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 20px;
+    }
+
+    .intern-photo-card {
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .intern-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #060b18;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      position: relative;
+    }
+
+    .design-photo-box {
+      aspect-ratio: 4 / 5;
+    }
+
+    .intern-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .intern-photo-card:hover .intern-photo-box img {
+      transform: scale(1.05);
+    }
+
+    .photo-zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(4, 7, 17, 0.78);
+      color: var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .intern-photo-caption h4 {
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .intern-photo-caption p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* TECH STACK */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 18px;
+    }
+
+    .tech-item {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .tech-item i {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .tech-item span {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      padding-top: 80px;
+      padding-bottom: 90px;
+    }
+
+    .contact-showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .contact-left-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #06b6d4;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .contact-left-title {
+      font-size: clamp(2.6rem, 4.8vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      color: #ffffff;
+      margin-bottom: 22px;
+    }
+
+    .contact-left-title span {
+      display: block;
+      color: #06b6d4;
+    }
+
+    .contact-left-desc {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      max-width: 470px;
+      margin-bottom: 32px;
+    }
+
+    .btn-instagram-gradient {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316 0%, #ef4444 48%, #db2777 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(239, 68, 68, 0.38);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-instagram-gradient:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 34px rgba(236, 72, 153, 0.55);
+    }
+
+    .btn-instagram-gradient i {
+      font-size: 1.15rem;
+    }
+
+    .contact-info-card {
+      background: rgba(15, 22, 38, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .contact-info-sub {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 26px;
+    }
+
+    .contact-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(10, 16, 29, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-decoration: none;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    a.contact-item-box:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      background: rgba(16, 26, 46, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(23, 35, 58, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      color: #06b6d4;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-item-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .contact-item-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    /* LIGHTBOX MODAL FOR PHOTOS & VIDEOS */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 14, 0.9);
+      backdrop-filter: blur(12px);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      max-width: 780px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-box img,
+    .lightbox-box video {
+      max-height: 78vh;
+      max-width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      background: #000;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      right: 0;
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      z-index: 10;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 32px 16px;
+      border-top: 1px solid rgba(59, 130, 246, 0.15);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-section,
+      .about-timeline-grid,
+      .contact-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-section {
+        text-align: center;
+      }
+
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .contact-info-card {
+        padding: 26px 20px;
+      }
+
+      .floating-nav {
+        gap: 14px;
+        padding: 10px 16px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="intro-locked">
+  <!-- SIMPLE ROUND RING PRELOADER -->
+  <div id="preloader" class="preloader-screen" aria-hidden="true">
+    <div class="preloader-circle">
+      <div class="preloader-ring"></div>
+    </div>
+    <span class="preloader-label">Loading</span>
+  </div>
+
+  <!-- BACKGROUND CANVAS -->
+  <canvas id="space-canvas"></canvas>
+
+  <!-- FLOATING NAVBAR -->
+  <header class="floating-nav-wrapper">
+    <nav class="floating-nav">
+      <a href="#home" class="nav-brand">Faridh<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section container">
+      <div class="hero-left reveal visible">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span> Available for Full-Time &amp; Freelance
+        </div>
+        <h1 class="hero-title">
+          Welcome to <br />
+          <span class="gradient-text">My Portfolio</span>
+        </h1>
+        <div class="typing-container">
+          <span class="typing-prefix">&gt; </span>
+          <span id="typing-text" class="typing-word"></span>
+          <span class="cursor">|</span>
+        </div>
+        <p class="hero-desc">
+          Lulusan <strong>Teknologi Rekayasa Multimedia</strong> Politeknik Negeri Lhokseumawe (IPK 3.76) dari Kota Subulussalam. Menggabungkan estetika visual, video editing, desain Grafis dan pengembangan web modern menjadi pengalaman digital yang berkesan.
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i> Lihat Projek
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fa-regular fa-paper-plane"></i> Hubungi Saya
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D INTERACTIVE LANYARD & EDITORIAL ID CARD -->
+      <div class="hero-right reveal visible">
+        <div class="id-card-wrapper" id="id-card-wrapper">
+          <div class="lanyard-assembly" id="lanyard-assembly">
+            <div class="lanyard-ribbon">
+              <span>FARIDH HILALBY &bull; CREATIVE</span>
+            </div>
+
+            <div class="lanyard-clasp">
+              <div class="clasp-buckle"></div>
+              <div class="clasp-hook"></div>
+            </div>
+
+            <div class="id-card-holder" id="id-card">
+              <div class="id-card-glare" id="id-card-glare"></div>
+
+              <div class="metal-ring-left"></div>
+              <div class="metal-ring-right"></div>
+
+              <div class="id-poster">
+                <div class="card-punch-hole"></div>
+
+                <div class="poster-top-bar">
+                  <span class="poster-role-pill">MULTIMEDIA</span>
+                  <span class="poster-top-tag">ID &bull; CREATIVE</span>
+                </div>
+
+                <div class="poster-headline-box">
+                  <span class="corner-sq tl"></span>
+                  <span class="corner-sq tr"></span>
+                  <span class="corner-sq bl"></span>
+                  <span class="corner-sq br"></span>
+                  <div class="poster-headline">CREATIVE</div>
+                  <div class="poster-code-badge">&lt;/&gt;</div>
+                </div>
+
+                <div class="poster-middle">
+                  <div class="poster-photo-frame">
+                    <img
+                      src="Screenshot 2026-11-19 154706.png"
+                      data-base="Screenshot 2026-11-19 154706"
+                      onerror="tryNextExt(this)"
+                      alt="Faridh Hilalby"
+                      class="poster-person-img"
+                    />
+                  </div>
+
+                  <div class="poster-name-strip">FARIDH HILALBY</div>
+
+                  <div class="poster-vertical-box">
+                    <span class="corner-sq tl"></span>
+                    <span class="corner-sq tr"></span>
+                    <span class="corner-sq bl"></span>
+                    <span class="corner-sq br"></span>
+                    <span class="poster-vertical-text">MULTIMEDIA CREATIVE</span>
+                  </div>
+                </div>
+
+                <div class="poster-footer">
+                  <div class="poster-footer-title">PORTFOLIO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="drag-hint"><i class="fa-solid fa-hand-pointer"></i> Gerakkan kursor pada ID Card untuk efek 3D</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">BACKGROUND</span>
+        <h2 class="section-title">Education &amp; <span>Experience</span></h2>
+      </div>
+
+      <div class="glass-card reveal">
+        <div class="about-timeline-grid">
+          <div class="timeline-block">
+            <h4><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+            <div class="timeline-item">
+              <span class="timeline-badge">Lulusan • IPK 3.76 (Cumlaude)</span>
+              <h5>D4 Teknologi Rekayasa Multimedia Politeknik Negeri Lhokseumawe</h5>
+              <p>Selama kuliah aku mempelajari beberapa mata kuliah yang berkaitan dengan bidang multimedia, yaitu editing video, desain grafis, web development, virtual reality, augmented reality, sama pembuatan game sederhana.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">Alumni</span>
+              <h5>SMAN 1 Simpang Kiri Kota Subulussalam</h5>
+              <p>Menempuh pendidikan menengah atas di jurusan IPA yang membangun pola pikir analitis dan terstruktur. Di luar kelas, saya juga aktif berkontribusi di OSIS bidang humas dan publikasi, yang mengasah kemampuan komunikasi, koordinasi tim, serta penyampaian informasi kepada audiens sekolah.</p>
+            </div>
+          </div>
+
+          <div class="timeline-block">
+            <h4><i class="fa-solid fa-briefcase"></i> Experience &amp; Research</h4>
+            <div class="timeline-item">
+              <span class="timeline-badge">Internship / Media</span>
+              <h5>Waspada Online</h5>
+              <p>Memproduksi konten berita visual dan desain grafis publikasi digital.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">Content Talent</span>
+              <h5>Bidjeh Kupie</h5>
+              <p>tampil dan berkolaborasi dalam pembuatan konten video promosi kreatif.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">Web Development</span>
+              <h5>Risolers Awoo</h5>
+              <p>Membangun website katalog serta pemesanan online berbasis WhatsApp.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge">Academic Research</span>
+              <h5>Pengabdian kepada Masyarakat (SMAN 1 Kuta Makmur)</h5>
+              <p>Berkolaborasi bersama dosen dalam penelitian bidang penyiaran (broadcasting).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="portfolio-section container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">SHOWCASE</span>
+        <h2 class="section-title">Portfolio <span>Showcase</span></h2>
+        <p class="section-desc">Kumpulan proyek website, desain grafis, karya video talent, video editing, dokumentasi kegiatan magang, dan teknologi yang saya gunakan.</p>
+      </div>
+
+      <!-- 1. WEB DEVELOPMENT PROJECTS -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-globe"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Web Development Projects</h3>
+            <span class="sub-section-role">Risolers Awoo (Freelance)</span>
+          </div>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card glass-card">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #1e3a8a, #0f172a);">
+              <i class="fa-solid fa-store project-icon-bg"></i>
+              <span class="project-category">Freelance • Risolers Awoo</span>
+            </div>
+            <div class="project-body">
+              <h4>Risolers Awoo Web Platform</h4>
+              <p>Website promosi dan pemesanan online multi-halaman untuk usaha kuliner Risolers Awoo di Subulussalam dengan integrasi checkout WhatsApp.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>WhatsApp API</span>
+              </div>
+              <a href="https://risolers-awoo.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-visit">
+                Kunjungi Web <i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card glass-card">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #0369a1, #0f172a);">
+              <i class="fa-solid fa-envelope-open-text project-icon-bg"></i>
+              <span class="project-category">Interactive Web</span>
+            </div>
+            <div class="project-body">
+              <h4>Digital Wedding Invitation Standart</h4>
+              <p>Undangan pernikahan digital versi Standart dengan animasi interaktif, pemutar musik latar, galeri foto, serta hitung mundur waktu nyata.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS Animation</span>
+                <span>JavaScript</span>
+              </div>
+              <a href="https://invitation-standard-lovat.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-visit">
+                Kunjungi Web <i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="project-card glass-card">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #1d4ed8, #090d16);">
+              <i class="fa-solid fa-heart project-icon-bg"></i>
+              <span class="project-category">Digital Invitation</span>
+            </div>
+            <div class="project-body">
+              <h4>Digital Wedding Invitation Basic</h4>
+              <p>Undangan pernikahan digital versi Basic yang ringkas, cepat diakses, responsif di smartphone, dan memuat detail acara serta lokasi secara jelas.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Responsive</span>
+              </div>
+              <a href="https://invitation-basic.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-visit">
+                Kunjungi Web <i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DESAIN GRAFIS — RISOLERS AWOO -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-pen-nib"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Desain Grafis</h3>
+            <span class="sub-section-role">Risolers Awoo (Freelance)</span>
+          </div>
+        </div>
+        <div class="intern-gallery-grid">
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="isi ayam dan sayur Lezat.png" data-base="isi ayam dan sayur Lezat" onerror="tryNextExt(this)" alt="Poster Promo Risol Ayam Sayur" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Poster Promo Risol Ayam Sayur</h4>
+              <p>Desain Promosi Produk</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="Promosi Instagram RISOLERS AWOO.png" data-base="Promosi Instagram RISOLERS AWOO" onerror="tryNextExt(this)" alt="Promosi Instagram Risolers Awoo" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Feed Promosi Instagram Risolers Awoo</h4>
+              <p>Desain Konten Media Sosial</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="Risolers Awoo Opening Hours Poster.png" data-base="Risolers Awoo Opening Hours Poster" onerror="tryNextExt(this)" alt="Risolers Awoo Opening Hours Poster" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Poster Informasi Jam Buka Toko</h4>
+              <p>Desain Informasi Operasional</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="RISOLERS.png" data-base="RISOLERS" onerror="tryNextExt(this)" alt="Katalog Menu Risolers Awoo" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Poster Katalog Menu &amp; Harga</h4>
+              <p>Desain Daftar Menu dan Harga</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. VIDEO TALENT -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-video"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Video Talent</h3>
+            <span class="sub-section-role">Freelance</span>
+          </div>
+        </div>
+        <div class="video-grid">
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame">
+              <video src="Video Talent 1.mp4#t=0.5" muted playsinline preload="metadata"></video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Video Talent Bidjeh Kupie</h4>
+              <p>Bekerja sebagai talent video untuk keperluan promosi dan media sosial.</p>
+            </div>
+          </div>
+
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame">
+              <video src="Video talent 2.mp4#t=0.5" muted playsinline preload="metadata"></video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Video Talent Bidjeh Kupie</h4>
+              <p>Bekerja sebagai talent video untuk keperluan promosi dan media sosial.</p>
+            </div>
+          </div>
+
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame">
+              <video src="Video Talent 3.mp4#t=0.5" muted playsinline preload="metadata"></video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Video Talent Bidjeh Kupie</h4>
+              <p>Bekerja sebagai talent video untuk keperluan promosi dan media sosial.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. VIDEO EDITING -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-film"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Video Editing</h3>
+            <span class="sub-section-role">Magang (PT Waspada Online)</span>
+          </div>
+        </div>
+        <div class="video-grid">
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame">
+              <video src="video editing 1.mp4#t=0.5" muted playsinline preload="metadata"></video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Video Berita &amp; Liputan Waspada Online</h4>
+              <p>Penyuntingan video berita dengan pacing dinamis, lower third, dan audio mixing di CapCut.</p>
+            </div>
+          </div>
+
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame">
+              <video src="video editing 2.mp4#t=0.5" muted playsinline preload="metadata"></video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Cinematic Reels</h4>
+              <p>Video vlog promosi tempat wisata Museum Perkebunan Indonesia (Musperin 2) dengan alur cerita yang santai, transisi halus, dan penyesuaian warna yang menarik.</p>
+            </div>
+          </div>
+
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame">
+              <video src="video editing 3.mp4#t=0.5" muted playsinline preload="metadata"></video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Promotional &amp; Motion Storytelling</h4>
+              <p>Video peringatan hari ulang tahun Waspada Online yang ke-28, dikemas dengan dokumentasi momen acara, elemen teks animasi, dan alur visual yang rapi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. DESAIN GRAFIS (MAGANG PT WASPADA ONLINE) -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-palette"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Desain Grafis</h3>
+            <span class="sub-section-role">Magang (PT Waspada Online)</span>
+          </div>
+        </div>
+        <div class="intern-gallery-grid">
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="imagesdesain-1.png" data-base="imagesdesain-1" onerror="tryNextExt(this)" alt="Desain Grafis Waspada Online 1" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Desain Ucapan Pelantikan Labuhanbatu Utara</h4>
+              <p>Konten Ucapan</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="imagesdesain-2.png" data-base="imagesdesain-2" onerror="tryNextExt(this)" alt="Desain Grafis Waspada Online 2" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Desain Publikasi Pelantikan Labuhanbatu Utara</h4>
+              <p>Konten Ucapan</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="imagesdesain-3.png" data-base="imagesdesain-3" onerror="tryNextExt(this)" alt="Desain Grafis Waspada Online 3" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Desain Ucapan Pelantikan Kab. Samosir</h4>
+              <p>Konten Ucapan</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="imagesdesain-4.png" data-base="imagesdesain-4" onerror="tryNextExt(this)" alt="Desain Grafis Waspada Online 4" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Desain Jadwal Imsakiyah Wilayah Kota Medan dan Sekitarnya</h4>
+              <p>Konten Ramadhan</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="imagesdesain-5.jpg" data-base="imagesdesain-5" onerror="tryNextExt(this)" alt="Desain Grafis Waspada Online 5" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Desain Jadwal Imsakiyah Wilayah Kota Medan dan Sekitarnya</h4>
+              <p>Konten Ramadhan</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box design-photo-box">
+              <img src="imagesdesain-6.png" data-base="imagesdesain-6" onerror="tryNextExt(this)" alt="Desain Grafis Waspada Online 6" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Ilustrasi Berita Anti Korupsi</h4>
+              <p>Konten Pendukung Berita</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. DOKUMENTASI KEGIATAN MAGANG -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-camera-retro"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Dokumentasi Kegiatan Magang</h3>
+            <span class="sub-section-role">PT Waspada Online</span>
+          </div>
+        </div>
+        <div class="intern-gallery-grid">
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="magang-1.jpg" data-base="magang-1" onerror="tryNextExt(this)" alt="Kegiatan Magang 1" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Produksi Konten Media</h4>
+              <p>Pengecekan kamera & persiapan konten</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="magang-2.jpg" data-base="magang-2" onerror="tryNextExt(this)" alt="Kegiatan Magang 2" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Pengambilan Gambar &amp; Liputan Lapangan</h4>
+              <p>Produksi Lapangan</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="magang-3.jpg" data-base="magang-3" onerror="tryNextExt(this)" alt="Kegiatan Magang 3" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Pengambilan Gambar dan Voice Over Lapangan</h4>
+              <p>Produksi Lapangan</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="magang-4.jpg" data-base="magang-4" onerror="tryNextExt(this)" alt="Kegiatan Magang 4" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Post-Production &amp; Finishing Video</h4>
+              <p>Editing &amp; Publikasi</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="magang-5.jpg" data-base="magang-5" onerror="tryNextExt(this)" alt="Kegiatan Magang 5" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Workshop </h4>
+              <p>Dokumentasi Acara &amp; Kegiatan Bersama</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="magang-6.jpg" data-base="magang-6" onerror="tryNextExt(this)" alt="Kegiatan Magang 6" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Dokumentasi Ujian Kampus STIK-P</h4>
+              <p>Peliputan dan dokumentasi foto suasana ujian mahasiswa di kampus STIK-P</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="magang-7.jpg" data-base="magang-7" onerror="tryNextExt(this)" alt="Kegiatan Magang 7" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Liputan & Dokumentasi</h4>
+              <p>Dokumentasi Konferensi Pers Lingkungan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENGABDIAN KEPADA MASYARAKAT -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Pengabdian kepada Masyarakat</h3>
+            <span class="sub-section-role">Bersama Dosen ke Sekolah SMAN 1 Kuta Makmur, Kota Lhokseumawe</span>
+          </div>
+        </div>
+        <div class="intern-gallery-grid">
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="Pg.jpg" data-base="Pg" onerror="tryNextExt(this)" alt="Pengabdian kepada Masyarakat SMAN 1 Kuta Makmur 1" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Koordinasi &amp; Pembukaan Kegiatan</h4>
+              <p>Bersama Tim Dosen &amp; Pihak Sekolah</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="Pg1.jpg" data-base="Pg1" onerror="tryNextExt(this)" alt="Pengabdian kepada Masyarakat SMAN 1 Kuta Makmur 2" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Pelatihan &amp; Pendampingan Siswa</h4>
+              <p>Praktik Broadcasting &amp; Multimedia</p>
+            </div>
+          </div>
+
+          <div class="intern-photo-card glass-card" onclick="openLightbox(this)">
+            <div class="intern-photo-box">
+              <img src="Pg2.jpg" data-base="Pg2" onerror="tryNextExt(this)" alt="Pengabdian kepada Masyarakat SMAN 1 Kuta Makmur 3" />
+              <span class="photo-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            <div class="intern-photo-caption">
+              <h4>Pemaparan Materi &amp; Workshop Kelas</h4>
+              <p>Edukasi Penyiaran Sekolah</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOTION GRAPHIC OVERLAY STREAM YOUTUBE -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Motion Graphic Overlay Stream YouTube</h3>
+            <span class="sub-section-role">Animated Lower Third &amp; Live Stream Overlay</span>
+          </div>
+        </div>
+        <div class="video-grid">
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame" style="aspect-ratio: 16 / 9; max-height: 240px;">
+              <video muted playsinline preload="metadata">
+                <source src="overlay 1.mp4#t=0.5" type="video/mp4" />
+                <source src="overlay 1.webm#t=0.5" type="video/webm" />
+                <source src="overlay 1.mov#t=0.5" type="video/quicktime" />
+              </video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Overlay Stream YouTube</h4>
+              <p>Animasi lower third &amp; overlay interaktif untuk Live Streaming YouTube.</p>
+            </div>
+          </div>
+
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame" style="aspect-ratio: 16 / 9; max-height: 240px;">
+              <video muted playsinline preload="metadata">
+                <source src="Overlay 2.mp4#t=0.5" type="video/mp4" />
+                <source src="overlay 2.mp4#t=0.5" type="video/mp4" />
+                <source src="overlay 2.webm#t=0.5" type="video/webm" />
+              </video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Overlay Stream YouTube</h4>
+              <p>Motion graphic pembuka &amp; banner animasi untuk tampilan Live Streaming.</p>
+            </div>
+          </div>
+
+          <div class="video-card glass-card" onclick="openVideoModal(this)">
+            <div class="video-frame" style="aspect-ratio: 16 / 9; max-height: 240px;">
+              <video muted playsinline preload="metadata">
+                <source src="overlay 3.mp4#t=0.5" type="video/mp4" />
+                <source src="overlay 3.webm#t=0.5" type="video/webm" />
+                <source src="overlay 3.mov#t=0.5" type="video/quicktime" />
+              </video>
+              <div class="video-play-overlay">
+                <div class="video-play-circle"><i class="fa-solid fa-play"></i></div>
+              </div>
+            </div>
+            <div class="video-meta">
+              <h4>Overlay Stream YouTube </h4>
+              <p>Animasi pengingat interaksi penonton untuk kebutuhan Live Streaming.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECH STACK -->
+      <div class="portfolio-block reveal">
+        <div class="sub-section-header">
+          <div class="sub-section-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="sub-section-title-group">
+            <h3>Tech Stack</h3>
+          </div>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-item glass-card"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+          <div class="tech-item glass-card"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+          <div class="tech-item glass-card"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+          <div class="tech-item glass-card"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+          <div class="tech-item glass-card"><i class="devicon-canva-original colored"></i><span>Canva</span></div>
+          <div class="tech-item glass-card"><i class="fa-solid fa-scissors" style="color: #60a5fa;"></i><span>CapCut</span></div>
+          <div class="tech-item glass-card"><i class="fa-solid fa-sliders" style="color: #38bdf8;"></i><span>Lightroom</span></div>
+          <div class="tech-item glass-card"><i class="fa-solid fa-wand-magic-sparkles" style="color: #818cf8;"></i><span>Google Stitch</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section container">
+      <div class="contact-showcase-grid reveal">
+        <div class="contact-left-content">
+          <span class="contact-left-eyebrow">LET'S WORK TOGETHER</span>
+          <h2 class="contact-left-title">Thank You, <span>Everyone!</span></h2>
+          <p class="contact-left-desc">
+            Thank you for taking the time to explore my portfolio. As a Multimedia Engineering Technology graduate, I am eager to bring my video editing and graphic design skills to your team. I am highly motivated to contribute and collaborate, and I am open to full-time, freelance, or contract roles.
+          </p>
+          <a href="https://instagram.com/farid_hlby" target="_blank" rel="noopener noreferrer" class="btn-instagram-gradient">
+            <i class="fa-brands fa-instagram"></i> Visit My Instagram
+          </a>
+        </div>
+
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <p class="contact-info-sub">Feel free to reach out through my contact information below.</p>
+
+          <div class="contact-item-list">
+            <a href="mailto:faridhilalby01@gmail.com" class="contact-item-box">
+              <div class="contact-item-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Email</span>
+                <span class="contact-item-value">faridhilalby01@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="https://wa.me/6283856185592" target="_blank" rel="noopener noreferrer" class="contact-item-box">
+              <div class="contact-item-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">WhatsApp</span>
+                <span class="contact-item-value">Chat on WhatsApp</span>
+              </div>
+            </a>
+
+            <div class="contact-item-box">
+              <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Location</span>
+                <span class="contact-item-value">Kota Subulussalam, Aceh, Indonesia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p></p>
+  </footer>
+
+  <!-- LIGHTBOX FOR PHOTOS -->
+  <div id="photo-lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+    <div class="lightbox-box">
+      <button class="lightbox-close" onclick="closeLightbox(event)"><i class="fa-solid fa-xmark"></i></button>
+      <img id="lightbox-img" src="" alt="Preview Foto" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR VIDEOS -->
+  <div id="video-lightbox" class="lightbox-overlay" onclick="closeVideoModal(event)">
+    <div class="lightbox-box">
+      <button class="lightbox-close" onclick="closeVideoModal(event)"><i class="fa-solid fa-xmark"></i></button>
+      <video id="lightbox-video" controls playsinline></video>
+      <p id="lightbox-video-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    /* AUTO EXTENSION & SUBFOLDER FALLBACK FOR IMAGES */
+    function tryNextExt(img) {
+      const candidates = [
+        "jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP",
+        "assets/jpg", "assets/png", "assets/webp",
+        "images/jpg", "images/png", "images/webp"
+      ];
+      const base = (img.dataset.base || "").trim();
+      if (!base) {
+        img.onerror = null;
+        return;
+      }
+
+      let idx = parseInt(img.dataset.extIdx || "0", 10);
+      if (idx < candidates.length) {
+        const entry = candidates[idx];
+        img.dataset.extIdx = idx + 1;
+        if (entry.includes("/")) {
+          const [folder, ext] = entry.split("/");
+          img.src = `${folder}/${base}.${ext}`;
+        } else {
+          img.src = `${base}.${entry}`;
+        }
+      } else {
+        img.onerror = null;
+        console.warn("Gambar tidak ditemukan:", base);
+      }
+    }
+
+    /* 1. SIMPLE ROUND RING PRELOADER */
+    (function initPreloader() {
+      const preloader = document.getElementById("preloader");
+      let done = false;
+
+      function hidePreloader() {
+        if (done) return;
+        done = true;
+        if (preloader) preloader.classList.add("hidden");
+        document.body.classList.remove("intro-locked");
+      }
+
+      window.addEventListener("load", () => setTimeout(hidePreloader, 350));
+      setTimeout(hidePreloader, 2200);
+    })();
+
+    /* 2. SPACE CANVAS */
+    const canvas = document.getElementById("space-canvas");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+    let meteors = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 140; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005
+      });
+    }
+
+    function spawnMeteor() {
+      if (meteors.length < 3 && Math.random() < 0.02) {
+        meteors.push({
+          x: Math.random() * canvas.width,
+          y: 0,
+          len: Math.random() * 90 + 50,
+          speed: Math.random() * 7 + 5,
+          opacity: 1
+        });
+      }
+    }
+
+    function animateSpace() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const grad = ctx.createRadialGradient(
+        canvas.width * 0.75,
+        canvas.height * 0.25,
+        40,
+        canvas.width * 0.75,
+        canvas.height * 0.25,
+        480
+      );
+      grad.addColorStop(0, "rgba(37, 99, 235, 0.14)");
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      stars.forEach((s) => {
+        s.alpha += s.speed;
+        const currentAlpha = 0.3 + Math.abs(Math.sin(s.alpha)) * 0.7;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 230, 253, ${currentAlpha})`;
+        ctx.fill();
+      });
+
+      spawnMeteor();
+      meteors.forEach((m, index) => {
+        m.x -= m.speed;
+        m.y += m.speed * 0.85;
+        m.opacity -= 0.012;
+
+        const tailGrad = ctx.createLinearGradient(m.x, m.y, m.x + m.len, m.y - m.len * 0.85);
+        tailGrad.addColorStop(0, `rgba(96, 165, 250, ${m.opacity})`);
+        tailGrad.addColorStop(1, "transparent");
+
+        ctx.strokeStyle = tailGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x + m.len, m.y - m.len * 0.85);
+        ctx.stroke();
+
+        if (m.opacity <= 0) meteors.splice(index, 1);
+      });
+
+      requestAnimationFrame(animateSpace);
+    }
+    animateSpace();
+
+    /* 3. TYPING EFFECT */
+    const roles = [
+      "Video Editor",
+      "Desain Grafis",
+      "Video Talent",
+      "Web Development",
+      "AI Motion Graphic",
+      "AI Overlay"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById("typing-text");
+
+    function typeLoop() {
+      const currentRole = roles[roleIndex];
+      if (isDeleting) {
+        typingEl.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingEl.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let delay = isDeleting ? 45 : 90;
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        delay = 1600;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        delay = 350;
+      }
+
+      setTimeout(typeLoop, delay);
+    }
+    typeLoop();
+
+    /* 4. INTERACTIVE 3D ID CARD */
+    const cardWrapper = document.getElementById("id-card-wrapper");
+    const lanyardAssembly = document.getElementById("lanyard-assembly");
+    const idCard = document.getElementById("id-card");
+    const glare = document.getElementById("id-card-glare");
+
+    cardWrapper.addEventListener("mousemove", (e) => {
+      const rect = idCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -15;
+      const rotateY = ((x - centerX) / centerX) * 15;
+
+      lanyardAssembly.style.animation = "none";
+      idCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.28), transparent 65%)`;
+    });
+
+    cardWrapper.addEventListener("mouseleave", () => {
+      idCard.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      lanyardAssembly.style.animation = "swingIdle 5.5s ease-in-out infinite";
+    });
+
+    /* 5. LIGHTBOX FOR PHOTOS */
+    function openLightbox(cardEl) {
+      const img = cardEl.querySelector("img");
+      const title = cardEl.querySelector("h4").textContent;
+      const sub = cardEl.querySelector("p").textContent;
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox-caption").textContent = `${title} — ${sub}`;
+      document.getElementById("photo-lightbox").classList.add("open");
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === "photo-lightbox" || e.target.closest(".lightbox-close")) {
+        document.getElementById("photo-lightbox").classList.remove("open");
+      }
+    }
+
+    /* 5B. LIGHTBOX FOR VIDEOS */
+    function openVideoModal(cardEl) {
+      const previewVid = cardEl.querySelector("video");
+      const rawSrc = (previewVid.currentSrc || previewVid.getAttribute("src") || previewVid.querySelector("source")?.getAttribute("src") || "").split("#")[0];
+      const title = cardEl.querySelector("h4").textContent;
+      const sub = cardEl.querySelector("p").textContent;
+
+      const modal = document.getElementById("video-lightbox");
+      const player = document.getElementById("lightbox-video");
+
+      player.src = rawSrc;
+      document.getElementById("lightbox-video-caption").textContent = `${title} — ${sub}`;
+      modal.classList.add("open");
+      player.play().catch(() => {});
+    }
+
+    function closeVideoModal(e) {
+      if (e.target.id === "video-lightbox" || e.target.closest(".lightbox-close")) {
+        const modal = document.getElementById("video-lightbox");
+        const player = document.getElementById("lightbox-video");
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+        modal.classList.remove("open");
+      }
+    }
+
+    /* 6. SCROLL REVEAL & ACTIVE NAV */
+    const reveals = document.querySelectorAll(".reveal");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+      reveals.forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) {
+          el.classList.add("visible");
+        }
+      });
+
+      let current = "";
+      sections.forEach((sec) => {
+        const secTop = sec.offsetTop - 160;
+        if (pageYOffset >= secTop) current = sec.getAttribute("id");
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
